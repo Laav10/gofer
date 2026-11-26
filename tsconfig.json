@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2022", "DOM"], "module": "ESNext", "moduleResolution": "Bundler",
+    "jsx": "react-jsx", "strict": true, "esModuleInterop": true, "skipLibCheck": true,
+    "allowImportingTsExtensions": true, "noEmit": true, "types": ["node", "vite/client"]
+  },
+  "include": ["src", "web", "tests", "scripts", "vite.config.ts"]
+}

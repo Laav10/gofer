@@ -1,0 +1,9 @@
+[
+  {"name":"paraphrased-memory","prompt":"What did I ask last Tuesday about database providers?","expected":{"original":"postgres","clarify":false,"search":false}},
+  {"name":"corrected-preference","prompt":"Does your recommendation still hold?","expected":{"original":"decision","verdict":"holds","corrections":1,"asterFit":"fits","search":true}},
+  {"name":"ambiguous-date","prompt":"What did I ask on 17 November about CRM tools?","expected":{"clarify":true,"search":false}},
+  {"name":"non-pricing-recheck","prompt":"What did I ask on 17 November about Acme? Is your answer still correct?","expected":{"original":"compliance","search":true}},
+  {"name":"unavailable-evidence","prompt":"Does your recommendation still hold?","expected":{"original":"decision","verdict":"holds","berylFit":"unverified","search":true}},
+  {"name":"search-failure","prompt":"Does your recommendation still hold?","expected":{"original":"decision","verdict":"unverified","asterFit":"unverified","search":true}},
+  {"name":"timezone-boundary","prompt":"What did I ask last Tuesday about the database host?","expected":{"original":"timezone","clarify":false,"search":false}}
+]

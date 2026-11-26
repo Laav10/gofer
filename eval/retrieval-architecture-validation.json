@@ -1,0 +1,37 @@
+{
+  "now":"2026-11-24T12:00:00Z",
+  "history":[
+    {"id":"60000000-0000-4000-8000-000000000001","conversation":"db-first","at":"2026-11-17T08:00:00Z","question":"Choose managed Postgres under USD 15 monthly with a Frankfurt region. Compare Neon Launch and Supabase Pro.","answer":"We selected Neon Launch subject to a region check.","decision":true,"options":["Neon Launch","Supabase Pro"]},
+    {"id":"60000000-0000-4000-8000-000000000002","conversation":"db-first","at":"2026-11-17T08:04:00Z","question":"What about point-in-time recovery?","answer":"We looked at Neon's restore window."},
+    {"id":"60000000-0000-4000-8000-000000000003","conversation":"db-first","at":"2026-11-22T08:00:00Z","question":"Actually, the ceiling is USD 25 monthly; Frankfurt is still required.","answer":"The revised budget is USD 25 per month."},
+    {"id":"60000000-0000-4000-8000-000000000004","conversation":"db-other","at":"2026-11-17T10:00:00Z","question":"Compare PlanetScale and TiDB Cloud for MySQL in Tokyo.","answer":"We chose TiDB Cloud for the database."},
+    {"id":"60000000-0000-4000-8000-000000000005","conversation":"crm-small","at":"2026-11-18T08:00:00Z","question":"Shortlist CRMs for a five-person startup: Attio and Pipedrive.","answer":"I preferred Attio for the small team.","decision":true,"options":["Attio","Pipedrive"]},
+    {"id":"60000000-0000-4000-8000-000000000006","conversation":"crm-large","at":"2026-11-18T11:00:00Z","question":"Shortlist CRMs for a 50-person sales group: Pipedrive and HubSpot.","answer":"I preferred HubSpot for the larger team.","decision":true,"options":["Pipedrive","HubSpot"]},
+    {"id":"60000000-0000-4000-8000-000000000007","conversation":"crm-large","at":"2026-11-18T11:08:00Z","question":"Could we keep the data in Europe?","answer":"We discussed HubSpot's EU data hosting."},
+    {"id":"60000000-0000-4000-8000-000000000008","conversation":"monitoring","at":"2026-11-03T08:00:00Z","question":"Compare Datadog and Grafana Cloud for error monitoring.","answer":"We preferred Grafana Cloud."},
+    {"id":"60000000-0000-4000-8000-000000000009","conversation":"alerts","at":"2026-11-03T11:00:00Z","question":"Should we use PagerDuty or Opsgenie for on-call alerts?","answer":"We chose PagerDuty."},
+    {"id":"60000000-0000-4000-8000-000000000010","conversation":"storage","at":"2026-11-20T08:00:00Z","question":"Compare Cloudflare R2 and Backblaze B2 for image storage.","answer":"We discussed object storage transfer fees."},
+    {"id":"60000000-0000-4000-8000-000000000011","conversation":"email","at":"2026-11-20T09:00:00Z","question":"Choose between Postmark and Resend for transactional email.","answer":"Postmark was the recommendation."},
+    {"id":"60000000-0000-4000-8000-000000000012","conversation":"email","at":"2026-11-20T09:05:00Z","question":"And bounce handling?","answer":"We checked Postmark's bounce webhook."},
+    {"id":"60000000-0000-4000-8000-000000000013","conversation":"west","at":"2026-11-18T03:00:00Z","timezone":"America/Los_Angeles","question":"Is a US West region available for Redis Cloud?","answer":"We checked the region list."},
+    {"id":"60000000-0000-4000-8000-000000000014","conversation":"security","at":"2026-11-23T08:00:00Z","question":"Where do I obtain the Vercel SOC 2 report?","answer":"The trust center hosts the audit report."},
+    {"id":"60000000-0000-4000-8000-000000000015","conversation":"security-other","at":"2026-11-23T09:00:00Z","question":"Is Cloudflare SOC 2 certified?","answer":"We checked its assurance page."}
+  ],
+  "cases":[
+    {"name":"restore-paraphrase","query":"What did I ask last Tuesday about Neon rollback windows?","expect":{"kind":"match","id":"60000000-0000-4000-8000-000000000002"}},
+    {"name":"original-decision","query":"What was my original Frankfurt database budget for Neon?","expect":{"kind":"match","id":"60000000-0000-4000-8000-000000000001"}},
+    {"name":"correction","query":"When did I raise my Frankfurt Postgres spending cap?","expect":{"kind":"match","id":"60000000-0000-4000-8000-000000000003"}},
+    {"name":"vendor-answer","query":"What did we decide about TiDB Cloud in Tokyo?","expect":{"kind":"match","id":"60000000-0000-4000-8000-000000000004"}},
+    {"name":"crm-ambiguous","query":"Which Pipedrive shortlist did we discuss?","expect":{"kind":"clarify"}},
+    {"name":"crm-large","query":"What was our CRM choice for the fifty-person sales group?","expect":{"kind":"match","id":"60000000-0000-4000-8000-000000000006"}},
+    {"name":"crm-followup","query":"Did I ask about HubSpot European data residency?","expect":{"kind":"match","id":"60000000-0000-4000-8000-000000000007"}},
+    {"name":"date-topic","query":"What did I ask on 3 November about on-call paging?","expect":{"kind":"match","id":"60000000-0000-4000-8000-000000000009"}},
+    {"name":"date-ambiguous","query":"What did I ask on 3 November?","expect":{"kind":"clarify"}},
+    {"name":"email-followup","query":"What did I ask about Postmark bounced messages?","expect":{"kind":"match","id":"60000000-0000-4000-8000-000000000012"}},
+    {"name":"timezone-west","query":"What did I ask last Tuesday about Redis Cloud US West?","timezone":"America/Los_Angeles","expect":{"kind":"match","id":"60000000-0000-4000-8000-000000000013"}},
+    {"name":"timezone-other","query":"What did I ask last Tuesday about Redis Cloud US West?","expect":{"kind":"none"}},
+    {"name":"absent-vendor","query":"What did I ask about Snowflake warehouse costs?","expect":{"kind":"none"}},
+    {"name":"absent-date","query":"What did I ask on 3 November about Resend email?","expect":{"kind":"none"}},
+    {"name":"report-vs-compliance","query":"Where did we find Vercel's audit report?","expect":{"kind":"match","id":"60000000-0000-4000-8000-000000000014"}}
+  ]
+}

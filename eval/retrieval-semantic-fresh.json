@@ -1,0 +1,43 @@
+{
+  "now":"2026-11-24T12:00:00.000Z",
+  "history":[
+    {"id":"40000000-0000-4000-8000-000000000001","conversation":"webhook-queue","at":"2026-11-17T08:00:00Z","question":"Recommend a managed message queue for bursty webhook ingestion in US West. Compare Upstash QStash and AWS SQS.","answer":"I shortlisted QStash and SQS and recommended SQS for the stated throughput.","decision":true,"options":["Upstash QStash","AWS SQS"]},
+    {"id":"40000000-0000-4000-8000-000000000002","conversation":"scheduled-jobs","at":"2026-11-17T10:00:00Z","question":"Can Upstash QStash schedule delayed jobs for our billing service?","answer":"We reviewed delayed job delivery."},
+    {"id":"40000000-0000-4000-8000-000000000003","conversation":"aws-cost","at":"2026-11-17T14:00:00Z","question":"How much does AWS SQS cost for one million requests monthly?","answer":"We discussed the request price."},
+    {"id":"40000000-0000-4000-8000-000000000004","conversation":"analytics-choice","at":"2026-11-18T09:00:00Z","question":"Choose privacy-friendly website analytics under USD 20 monthly with EU data storage. Compare Plausible and Fathom.","answer":"I recommended Plausible, subject to current EU storage and price evidence.","decision":true,"options":["Plausible","Fathom"]},
+    {"id":"40000000-0000-4000-8000-000000000005","conversation":"analytics-choice","at":"2026-11-20T09:00:00Z","question":"Actually raise my website analytics budget to USD 30 per month, but keep EU storage.","answer":"I noted the revised budget."},
+    {"id":"40000000-0000-4000-8000-000000000006","conversation":"fathom-events","at":"2026-11-20T12:00:00Z","question":"Does Fathom support custom event tracking?","answer":"We checked event support."},
+    {"id":"40000000-0000-4000-8000-000000000007","conversation":"linear-old","at":"2026-11-03T08:00:00Z","question":"Should our design team use Linear for issue tracking?","answer":"We discussed Linear's workflow."},
+    {"id":"40000000-0000-4000-8000-000000000008","conversation":"linear-new","at":"2026-11-21T08:00:00Z","question":"Should the engineering team switch from Jira to Linear?","answer":"We compared Jira and Linear."},
+    {"id":"40000000-0000-4000-8000-000000000009","conversation":"billing-logs","at":"2026-11-03T12:00:00Z","question":"How should we retain billing audit logs for a year?","answer":"We discussed retention."},
+    {"id":"40000000-0000-4000-8000-000000000010","conversation":"api-logs","at":"2026-11-03T16:00:00Z","question":"Where should API request logs be stored?","answer":"We discussed log storage."},
+    {"id":"40000000-0000-4000-8000-000000000011","conversation":"logging-a","at":"2026-11-22T08:00:00Z","question":"What retention period should we set for application error logs?","answer":"We discussed error log retention."},
+    {"id":"40000000-0000-4000-8000-000000000012","conversation":"logging-b","at":"2026-11-22T09:00:00Z","question":"What retention period should we set for application access logs?","answer":"We discussed access log retention."},
+    {"id":"40000000-0000-4000-8000-000000000013","conversation":"crm-sales","at":"2026-11-19T08:00:00Z","question":"Recommend a CRM for a 20-person sales team. Compare HubSpot and Pipedrive.","answer":"We recommended Pipedrive for this sales team.","decision":true,"options":["HubSpot","Pipedrive"]},
+    {"id":"40000000-0000-4000-8000-000000000014","conversation":"crm-success","at":"2026-11-19T12:00:00Z","question":"Recommend a CRM for a 40-person customer success team. Compare HubSpot and Attio.","answer":"We recommended Attio for customer success.","decision":true,"options":["HubSpot","Attio"]},
+    {"id":"40000000-0000-4000-8000-000000000015","conversation":"redis-cache","at":"2026-11-21T10:00:00Z","question":"Can Redis cache product catalog responses for a few minutes?","answer":"We discussed short-lived caching."},
+    {"id":"40000000-0000-4000-8000-000000000016","conversation":"west-db","at":"2026-11-18T02:30:00Z","timezone":"America/Los_Angeles","question":"Can Neon host Postgres in a US West region?","answer":"We examined Neon's region list."},
+    {"id":"40000000-0000-4000-8000-000000000017","conversation":"email-delivery","at":"2026-11-18T12:00:00Z","question":"Compare Postmark and Resend for transactional email delivery.","answer":"We compared deliverability and pricing."},
+    {"id":"40000000-0000-4000-8000-000000000018","conversation":"resend-domains","at":"2026-11-19T14:00:00Z","question":"How do we authenticate a sending domain on Resend?","answer":"We discussed DNS records."}
+  ],
+  "cases":[
+    {"name":"queue-paraphrase","query":"Where did we land on processing sudden spikes of incoming webhooks in the western US?","expect":{"kind":"match","id":"40000000-0000-4000-8000-000000000001"}},
+    {"name":"queue-vendors","query":"What did I ask last Tuesday about Upstash QStash and AWS SQS?","expect":{"kind":"match","id":"40000000-0000-4000-8000-000000000001"}},
+    {"name":"queue-schedule-distractor","query":"What did I ask about QStash delayed jobs?","expect":{"kind":"match","id":"40000000-0000-4000-8000-000000000002"}},
+    {"name":"analytics-original-constraint","query":"What was my original EU analytics spending ceiling?","expect":{"kind":"match","id":"40000000-0000-4000-8000-000000000004"}},
+    {"name":"analytics-correction","query":"What did I revise the analytics monthly limit to?","expect":{"kind":"match","id":"40000000-0000-4000-8000-000000000005"}},
+    {"name":"analytics-bare-decision","query":"Does your recommendation still hold?","activeConversation":"analytics-choice","expect":{"kind":"match","id":"40000000-0000-4000-8000-000000000004"}},
+    {"name":"linear-repeated","query":"What did I ask about Linear issue tracking?","expect":{"kind":"clarify"}},
+    {"name":"linear-exact-date","query":"What did I ask on 3 November about Linear?","expect":{"kind":"match","id":"40000000-0000-4000-8000-000000000007"}},
+    {"name":"date-only-ambiguous","query":"What did I ask on 3 November?","expect":{"kind":"clarify"}},
+    {"name":"conversation-scope","query":"What did I ask in this conversation about application logs?","activeConversation":"logging-a","expect":{"kind":"match","id":"40000000-0000-4000-8000-000000000011"}},
+    {"name":"crm-ambiguous","query":"What did we decide about a CRM?","expect":{"kind":"clarify"}},
+    {"name":"crm-team-constraint","query":"What did I ask about a CRM for 20 salespeople?","expect":{"kind":"match","id":"40000000-0000-4000-8000-000000000013"}},
+    {"name":"absent-vendor","query":"What did I ask about Pinecone vector indexing?","expect":{"kind":"none"}},
+    {"name":"wrong-date","query":"What did I ask on 3 November about Postmark?","expect":{"kind":"none"}},
+    {"name":"timezone-la","query":"What did I ask last Tuesday about Neon Postgres in US West?","timezone":"America/Los_Angeles","expect":{"kind":"match","id":"40000000-0000-4000-8000-000000000016"}},
+    {"name":"timezone-muscat","query":"What did I ask last Tuesday about Neon Postgres in US West?","expect":{"kind":"none"}},
+    {"name":"email-paraphrase","query":"What did we conclude about sending receipts and password reset mail?","expect":{"kind":"match","id":"40000000-0000-4000-8000-000000000017"}},
+    {"name":"resend-dns","query":"What did I ask about Resend domain verification?","expect":{"kind":"match","id":"40000000-0000-4000-8000-000000000018"}}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "gofer",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.16" },
+  "scripts": {
+    "dev": "concurrently -k \"node --import tsx --watch src/server.ts\" \"vite --host 127.0.0.1\"",
+    "build": "tsc --noEmit && tsc -p tsconfig.server.json && vite build",
+    "start": "NODE_ENV=production node dist-server/server.js",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "smoke:local": "node --import tsx scripts/local-smoke.ts",
+    "smoke:live": "node --import tsx scripts/live-smoke.ts",
+    "eval:blind": "node --import tsx scripts/blind-eval.ts",
+    "eval:blind:local": "EVAL_MODEL=ollama node --import tsx scripts/blind-eval.ts",
+    "eval:decision": "node --import tsx scripts/decision-eval.ts",
+    "eval:retrieval": "node --import tsx scripts/retrieval-eval.ts",
+    "eval:semantic": "node --import tsx scripts/semantic-eval.ts",
+    "memory:backfill": "node --import tsx scripts/memory-backfill.ts",
+    "eval:decision:live": "node --import tsx scripts/live-decision-eval.ts",
+    "demo:decision": "node --import tsx scripts/demo-decision.ts",
+    "db:backup": "node --import tsx scripts/backup.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.23",
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
